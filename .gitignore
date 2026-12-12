@@ -1,0 +1,15 @@
+# Large model files live on Hugging Face, not GitHub (GitHub rejects files over 100 MB)
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.zip
+*.part
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+work/
+_kaggle_download/

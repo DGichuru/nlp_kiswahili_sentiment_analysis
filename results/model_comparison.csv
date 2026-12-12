@@ -1,0 +1,3 @@
+,accuracy,weighted_f1,macro_f1
+afroxlmr_base,0.5441,0.5507,0.5297
+tfidf_logreg,0.5789,0.5744,0.4843
