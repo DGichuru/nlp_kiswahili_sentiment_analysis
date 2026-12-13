@@ -1,0 +1,91 @@
+text,label,lang_tag,source
+"Huduma ya Safaricom leo ni mbovu sana, mtandao umekatika tangu asubuhi.",negative,kiswahili,synthetic_seed
+"Nimechoka na hii benki, wanakata pesa bila sababu yoyote.",negative,kiswahili,synthetic_seed
+"Umeme umepotea tena saa tatu sasa, KPLC hawana huruma kabisa.",negative,kiswahili,synthetic_seed
+Dereva alichelewa saa nzima na hakujibu simu yangu.,negative,kiswahili,synthetic_seed
+Bidhaa niliyoletewa imeharibika na wameshindwa kunirudishia pesa.,negative,kiswahili,synthetic_seed
+"Foleni ya benki leo ilikuwa ndefu kupita kiasi, nimepoteza siku nzima.",negative,kiswahili,synthetic_seed
+"Nauli imepanda tena bila taarifa, hii ni unyonyaji mtupu.",negative,kiswahili,synthetic_seed
+Mhudumu wa huduma kwa wateja alinijibu kwa dharau.,negative,kiswahili,synthetic_seed
+"Bando zimeisha haraka sana, naona wanatuibia.",negative,kiswahili,synthetic_seed
+Programu hii inagoma kufunguka kila ninapojaribu kulipa.,negative,kiswahili,synthetic_seed
+Duka litafunguliwa kesho saa mbili asubuhi.,neutral,kiswahili,synthetic_seed
+Safaricom wametangaza bei mpya za vifurushi vya data wiki ijayo.,neutral,kiswahili,synthetic_seed
+Basi la Mombasa linaondoka kituoni saa kumi na mbili jioni.,neutral,kiswahili,synthetic_seed
+Benki itafungwa Jumatatu kwa sababu ya sikukuu ya umma.,neutral,kiswahili,synthetic_seed
+Nimepokea ujumbe wa kuthibitisha malipo ya ada ya shule.,neutral,kiswahili,synthetic_seed
+KPLC wamesema umeme utakatika Jumamosi kwa ajili ya matengenezo.,neutral,kiswahili,synthetic_seed
+Programu imesasishwa hadi toleo jipya.,neutral,kiswahili,synthetic_seed
+"Nimeagiza simu mtandaoni, itafika Alhamisi.",neutral,kiswahili,synthetic_seed
+Ofisi ya posta iko karibu na kituo cha mabasi.,neutral,kiswahili,synthetic_seed
+Mkutano wa wateja utafanyika Nairobi mwezi ujao.,neutral,kiswahili,synthetic_seed
+"Asante sana Equity kwa huduma nzuri, nimesaidiwa haraka.",positive,kiswahili,synthetic_seed
+"Mhudumu wa Safaricom alinisaidia vizuri na kwa heshima, nimefurahi sana.",positive,kiswahili,synthetic_seed
+"Dereva alifika mapema na gari lilikuwa safi, safari ilikuwa nzuri.",positive,kiswahili,synthetic_seed
+Bidhaa imefika salama na ni bora kuliko nilivyotarajia.,positive,kiswahili,synthetic_seed
+"Programu hii ni rahisi kutumia, imenirahisishia maisha.",positive,kiswahili,synthetic_seed
+"Umeme umerudi haraka baada ya dakika chache, kazi nzuri KPLC.",positive,kiswahili,synthetic_seed
+"Napendekeza duka hili, bei nzuri na huduma ya haraka.",positive,kiswahili,synthetic_seed
+"Nimepata mkopo kwa dakika chache tu, nashukuru sana.",positive,kiswahili,synthetic_seed
+"Uwasilishaji ulikuwa wa haraka, hongereni kwa kazi nzuri.",positive,kiswahili,synthetic_seed
+"Huduma kwa wateja ilitatua tatizo langu mara moja, asanteni.",positive,kiswahili,synthetic_seed
+"Hii network ni mbaya kabisa, nimeshindwa kutuma mpesa tangu mapema.",negative,sheng,synthetic_seed
+"Watu wa customer care wamenichosha, wananiambia nisubiri tu eti system iko down.",negative,sheng,synthetic_seed
+"Hii mat imenichelewesha kazi, na konda ameongeza nauli bila sababu.",negative,sheng,synthetic_seed
+"Bro bundles zote zimeisha bila mimi kutumia, hii ni wizi.",negative,sheng,synthetic_seed
+"Wamenipea order mbaya, sijui ni nani alipack hii takataka.",negative,sheng,synthetic_seed
+"Mbaya sana hii app, kila nikiclick ina-crash.",negative,sheng,synthetic_seed
+"Nimeachwa na rider, aliniambia ako njiani kumbe ameenda kwingine.",negative,sheng,synthetic_seed
+"Hizi bei za unga ni noma, mfuko wangu umeisha tayari.",negative,sheng,synthetic_seed
+"KPLC mmenichosha, stima imeenda tena na hamna hata maelezo.",negative,sheng,synthetic_seed
+"Wamekata pesa kwa account bila kunijulisha, hii ni wizi mtupu bana.",negative,sheng,synthetic_seed
+"Niko stage sasa, nasubiri mat ijae tuende.",neutral,sheng,synthetic_seed
+"Nimetuma pesa kwa mpesa, nasubiri confirmation.",neutral,sheng,synthetic_seed
+Kesho nitapitia bank kuchukua statement.,neutral,sheng,synthetic_seed
+Mat ya Rongai imeanza kuchukua abiria kutoka Railways.,neutral,sheng,synthetic_seed
+Msee wa delivery amesema parcel itakuja kesho mchana.,neutral,sheng,synthetic_seed
+"Nimeload bundles, sasa ngoja nione zinaingia.",neutral,sheng,synthetic_seed
+"Niko town kuchukua ID, sijui foleni iko aje.",neutral,sheng,synthetic_seed
+"Rider ameniambia ako Westie, atafika baada ya dakika kumi.",neutral,sheng,synthetic_seed
+"Nimeagiza viatu Jumia, wamesema order iko processing.",neutral,sheng,synthetic_seed
+Jamaa wa KPLC wamekuja kuangalia mita leo.,neutral,sheng,synthetic_seed
+"Hii app ni poa sana bro, imenisaidia kweli.",positive,sheng,synthetic_seed
+"Customer care wa Safaricom walinisort fiti, nimefurahi.",positive,sheng,synthetic_seed
+"Rider amefika haraka na food ilikuwa moto, noma sana!",positive,sheng,synthetic_seed
+"Hii bank ni fiti, mkopo umeingia ndani ya dakika chache.",positive,sheng,synthetic_seed
+"Mat hii iko clean na dere ni mtu poa, ride ilikuwa smooth.",positive,sheng,synthetic_seed
+"Wamenisaidia mara moja, mko juu kabisa jameni.",positive,sheng,synthetic_seed
+"Bundles za usiku ni mali safi, nimeget data ya kutosha.",positive,sheng,synthetic_seed
+"Delivery imefika mapema, hawa jamaa ni wazuri.",positive,sheng,synthetic_seed
+"Hii shop ni fiti, bei ni poa na staff wako friendly.",positive,sheng,synthetic_seed
+"Network ya leo ni mali, ninastream bila buffering.",positive,sheng,synthetic_seed
+"Your service is terrible, nimekaa kwa line saa mbili bila msaada.",negative,mix,synthetic_seed
+"Mnaniibia, mnakata pesa kwa airtime bila kunijulisha, this is unacceptable.",negative,mix,synthetic_seed
+"The driver was rude sana, na alikataa kuwasha AC.",negative,mix,synthetic_seed
+Delivery yangu imechelewa wiki nzima na hakuna anayejibu emails zangu.,negative,mix,synthetic_seed
+"Network yenu ni mbaya, I can't even load a simple page.",negative,mix,synthetic_seed
+"Nimefungua complaint mara tatu lakini hakuna aliyenijibu, very disappointing.",negative,mix,synthetic_seed
+"Hii app ina bugs nyingi, every time I pay inakwama.",negative,mix,synthetic_seed
+"Bei ya fare imepanda mara mbili bila reason yoyote, mmetuchoma.",negative,mix,synthetic_seed
+"KPLC power outage tena leo, this is the third time wiki hii.",negative,mix,synthetic_seed
+Wamenipea wrong item na wanakataa kunirudishia refund.,negative,mix,synthetic_seed
+"Nimeorder phone online, delivery ni Thursday.",neutral,mix,synthetic_seed
+The bank will be closed Monday kwa sababu ya public holiday.,neutral,mix,synthetic_seed
+Please share your account number ili tuweze kuendelea.,neutral,mix,synthetic_seed
+Safaricom wametangaza new data bundles starting next week.,neutral,mix,synthetic_seed
+Meeting ya wateja ni tomorrow saa nne asubuhi.,neutral,mix,synthetic_seed
+Nimeupdate app kwa latest version.,neutral,mix,synthetic_seed
+Matatu ya Nakuru inaondoka stage saa mbili usiku.,neutral,mix,synthetic_seed
+I received the SMS ya confirmation ya payment.,neutral,mix,synthetic_seed
+Power maintenance itafanyika Saturday kuanzia asubuhi hadi jioni.,neutral,mix,synthetic_seed
+"Nimetuma documents zangu kwa email, naomba mzipitie.",neutral,mix,synthetic_seed
+"Great service from Equity, wamenisaidia haraka sana.",positive,mix,synthetic_seed
+"Thank you Safaricom team, mmesolve issue yangu within minutes.",positive,mix,synthetic_seed
+The driver was very professional na gari lilikuwa safi sana.,positive,mix,synthetic_seed
+"Delivery was fast, products ni original, nimefurahi sana.",positive,mix,synthetic_seed
+"This app is amazing, imenirahisishia kulipa bills zote.",positive,mix,synthetic_seed
+"Love the new update, interface ni rahisi na ya kupendeza.",positive,mix,synthetic_seed
+"Customer care was so helpful, asante kwa msaada wenu.",positive,mix,synthetic_seed
+"Best prices in town, huduma ni nzuri pia.",positive,mix,synthetic_seed
+"Loan approved in minutes, thank you very much, mko poa.",positive,mix,synthetic_seed
+"Nimefurahia sana the ride, safe na smooth.",positive,mix,synthetic_seed

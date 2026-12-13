@@ -3,7 +3,7 @@ import gradio as gr
 from transformers import pipeline
 
 # Hugging Face Hub id (or local folder) of your fine-tuned model
-MODEL_PATH = "dgichuru/afroxlmr-base-swahili-sentiment"  # Hub id, or a local folder path
+MODEL_PATH = "Dgichuru/afroxlmr-base-swahili-sentiment"  # Hub id, or a local folder path
 
 clf = pipeline("text-classification", model=MODEL_PATH, tokenizer=MODEL_PATH, top_k=None)
 
