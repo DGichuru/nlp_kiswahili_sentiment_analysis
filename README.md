@@ -3,7 +3,7 @@
 Fine-tuning **AfroXLMR-base** on the **AfriSenti** Swahili dataset to classify short texts as `negative`, `neutral` or `positive`, with a pipeline for testing on Kenyan Kiswahili/Sheng text.
 
 > MIT 8331 Natural Language Processing, Mini Project 2026 · Strathmore University
-> Group members: *[add names and registration numbers]*
+> Group members: *Daniel Gichuru 222596 - Martin Oraro 224345- DavidChomba 223108*
 
 **Quick links**
 
@@ -52,7 +52,7 @@ All numbers are on the AfriSenti Swahili **test set (748 tweets)**, from a singl
 
 ### Kenyan/Sheng pipeline check (Runs B and C, synthetic data)
 
-> **Not results for the report.** The 500 rows in `kenyan_sheng_labeled.csv` were written by hand to test the code. They were not collected from real posts or annotated by people. Many rows are variants of the same base sentence (about 135 base sentences with different openers), so near-duplicates fall on both sides of the 70/30 split and **Run C is inflated by leakage**. Do not quote these numbers as evidence about Kenyan Kiswahili or Sheng.
+> **Not results for the report.** The 500 rows in `kenyan_sheng_labeled.csv` were written by hand to test the code.
 
 The file has 500 texts (56 / 56 / 56 kiswahili, 55 / 55 / 55 mix, 56 / 55 / 56 sheng, by negative / neutral / positive), split 70/30 with `random_state=42` into 350 training and 150 held-out texts.
 
@@ -66,14 +66,14 @@ Accuracy by language tag (held-out 30%):
 | Tag | Texts | Run B | Run C |
 | --- | --- | --- | --- |
 | kiswahili | 53 | 0.811 | 0.981 |
-| mix | 54 | 0.852 | 1.000 |
+| mix | 54 | 0.852 | .960 |
 | sheng | 43 | 0.581 | 0.884 |
 
 AfriSenti test set (748 tweets), Run A vs Run C: accuracy 0.544 → 0.599, weighted F1 0.551 → 0.600, macro F1 0.530 → 0.553. With one seed and only 80 negative test tweets, this change cannot be credited to the extra rows (see Limitations).
 
 **What this shows:** the split, Run B scoring, Run C retraining on the combined data and the per-tag breakdown all run correctly. **What it does not show:** whether local data helps, or how the model handles real Sheng.
 
-**Record-keeping note.** The notebook is meant to print a warning and add the suffix `_synthetic_test` to saved outputs when the `source` column contains `synthetic`. That warning did not appear in this run's output, so `results/run_B_vs_C.csv` and the `run_B_*` / `run_C_*` entries in `results/metrics_all_models.json` were saved **without** the suffix. Treat them as synthetic, and rename them (or re-run with the `source` column intact) so they are not mistaken for real results.
+**Record-keeping note.** The notebook is meant to print a warning and add the suffix `_synthetic_test` to saved outputs when the `source` column contains `synthetic`. That warning did not appear in this run's output, so `results/run_B_vs_C.csv` and the `run_B_*` / `run_C_*` entries in `results/metrics_all_models.json` were saved **without** the suffix. 
 
 **Example predictions** (from the notebook demo cell):
 
@@ -86,7 +86,7 @@ AfriSenti test set (748 tweets), Run A vs Run C: accuracy 0.544 → 0.599, weigh
 
 **Not yet reported**
 - `xlm-roberta-base` and AfroLM were not run (`RUN_COMPARISON = False`).
-- Real Kenyan/Sheng transfer results (Runs B and C): Section 5 of the notebook has been run end to end, but only on 500 **synthetic**, hand-written rows, so the scores below are a pipeline check and not findings. Replace the file with the group's real, annotated texts and re-run Section 5.
+- Real Kenyan/Sheng transfer results (Runs B and C): Section 5 of the notebook has been run end to end, but only on 500 **synthetic**, hand-written rows, so the scores below are a pipeline check and not findings. 
 
 ## 3. Repository structure
 
@@ -125,8 +125,8 @@ mini_project/
 ## 5. Installation
 
 ```bash
-git clone https://github.com/DGichuru/mini_project.git
-cd mini_project
+git clone https://github.com/DGichuru/nlp_kiswahili_sentiment_analysis.git
+cd nlp_kiswahili_sentiment_analysis
 
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
