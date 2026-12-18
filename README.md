@@ -50,6 +50,31 @@ All numbers are on the AfriSenti Swahili **test set (748 tweets)**, from a singl
 
 **Reading the results.** The fine-tuned model has the best macro F1 and finds far more negative and positive tweets (negative recall 0.28 → 0.63). It is weaker than the baseline on accuracy and weighted F1, because the class-weighted loss and macro-F1 model selection move predictions away from the dominant neutral class (neutral recall 0.69 → 0.50). It does **not** beat the baseline on every metric.
 
+### Kenyan/Sheng pipeline check (Runs B and C, synthetic data)
+
+> **Not results for the report.** The 500 rows in `kenyan_sheng_labeled.csv` were written by hand to test the code. They were not collected from real posts or annotated by people. Many rows are variants of the same base sentence (about 135 base sentences with different openers), so near-duplicates fall on both sides of the 70/30 split and **Run C is inflated by leakage**. Do not quote these numbers as evidence about Kenyan Kiswahili or Sheng.
+
+The file has 500 texts (56 / 56 / 56 kiswahili, 55 / 55 / 55 mix, 56 / 55 / 56 sheng, by negative / neutral / positive), split 70/30 with `random_state=42` into 350 training and 150 held-out texts.
+
+| Held-out 30% (150 texts) | Accuracy | Weighted F1 | Macro F1 |
+| --- | --- | --- | --- |
+| Run B: AfriSenti only | 0.760 | 0.757 | 0.757 |
+| Run C: AfriSenti + 70% synthetic Kenyan | 0.960 | 0.960 | 0.960 |
+
+Accuracy by language tag (held-out 30%):
+
+| Tag | Texts | Run B | Run C |
+| --- | --- | --- | --- |
+| kiswahili | 53 | 0.811 | 0.981 |
+| mix | 54 | 0.852 | 1.000 |
+| sheng | 43 | 0.581 | 0.884 |
+
+AfriSenti test set (748 tweets), Run A vs Run C: accuracy 0.544 → 0.599, weighted F1 0.551 → 0.600, macro F1 0.530 → 0.553. With one seed and only 80 negative test tweets, this change cannot be credited to the extra rows (see Limitations).
+
+**What this shows:** the split, Run B scoring, Run C retraining on the combined data and the per-tag breakdown all run correctly. **What it does not show:** whether local data helps, or how the model handles real Sheng.
+
+**Record-keeping note.** The notebook is meant to print a warning and add the suffix `_synthetic_test` to saved outputs when the `source` column contains `synthetic`. That warning did not appear in this run's output, so `results/run_B_vs_C.csv` and the `run_B_*` / `run_C_*` entries in `results/metrics_all_models.json` were saved **without** the suffix. Treat them as synthetic, and rename them (or re-run with the `source` column intact) so they are not mistaken for real results.
+
 **Example predictions** (from the notebook demo cell):
 
 | Text | Prediction |
@@ -61,7 +86,7 @@ All numbers are on the AfriSenti Swahili **test set (748 tweets)**, from a singl
 
 **Not yet reported**
 - `xlm-roberta-base` and AfroLM were not run (`RUN_COMPARISON = False`).
-- Kenyan/Sheng transfer (Runs B and C): the pipeline has been tested end to end, but only on 90 **synthetic** seed rows (marked `synthetic_seed`), so no scores are reported. The notebook saves those test outputs with the suffix `_synthetic_test`. Replace the file with the group's real, annotated texts and re-run Section 5 of the notebook.
+- Real Kenyan/Sheng transfer results (Runs B and C): Section 5 of the notebook has been run end to end, but only on 500 **synthetic**, hand-written rows, so the scores below are a pipeline check and not findings. Replace the file with the group's real, annotated texts and re-run Section 5.
 
 ## 3. Repository structure
 
@@ -84,7 +109,7 @@ mini_project/
 │   ├── training_curves.png
 │   ├── confusion_matrix_test.png
 │   ├── misclassified_test.csv
-│   └── run_B_vs_C*.csv          # Kenyan/Sheng runs (suffix _synthetic_test for the seed data)
+│   └── run_B_vs_C*.csv          # Kenyan/Sheng runs (current file is from synthetic data; see Section 2)
 ├── scripts/
 │   └── download_kaggle_output.py   # fetch data/, models/ and results/ from a saved Kaggle notebook version
 └── app/
@@ -153,7 +178,7 @@ In the notebook, set `RUN_COMPARISON = True` to also fine-tune `xlm-roberta-base
 3. Run the section "Kenyan / Sheng evaluation".
    - **Run B** scores the AfriSenti-trained model on the Kenyan/Sheng set (fixed 70/30 split, `random_state=42`).
    - **Run C** adds the 70% split to the training data, fine-tunes a new model, and scores it on the same held-out 30%, plus on the AfriSenti test set.
-4. If the file has a `source` column containing `synthetic`, the notebook prints a warning and saves outputs with the suffix `_synthetic_test`. Use only real, annotated data for reported results.
+4. If the file has a `source` column containing `synthetic`, the notebook prints a warning and saves outputs with the suffix `_synthetic_test`. Keep that marker on every synthetic row (for example `synthetic_made`) and only remove it for rows that are genuinely collected and annotated. Use only real, annotated data for reported results.
 
 ### Run the demo
 
@@ -199,7 +224,7 @@ snapshot_download("Dgichuru/afroxlmr-base-swahili-sentiment", local_dir="models/
 - **AfriSenti Swahili:** Muhammad et al. (2023). Source: <https://github.com/afrisenti-semeval/afrisent-semeval-2023> (folder `data/swa`). Licence: CC BY 4.0. Splits: 1,810 train, 453 dev, 748 test.
 - **Class balance:** about 59% neutral, 30% positive, 11% negative, which is why training uses class weights (negative 3.14, neutral 0.56, positive 1.11) and model selection uses macro F1.
 - **Cleaning:** URLs → `http`, mentions → `@user`, whitespace collapsed, empty and duplicate training rows removed, and training texts that also appear in dev or test removed. This leaves **1,798** training tweets (12 removed).
-- **Kenyan/Sheng set:** to be collected by the group from public posts and reviews, anonymised, and labelled independently by two annotators with disagreements resolved together; agreement reported as Cohen's kappa in the paper. Only public content is used. The file currently in `data/kenyan/` is a **synthetic seed** for pipeline testing, not real data.
+- **Kenyan/Sheng set:** to be collected by the group from public posts and reviews, anonymised, and labelled independently by two annotators with disagreements resolved together; agreement reported as Cohen's kappa in the paper. Only public content is used. The file currently in `data/kenyan/` is a **synthetic seed** of 500 hand-written rows for pipeline testing, not real data.
 - **RideKE (optional external test):** Etori and Gini (2024); check its licence and download terms before use.
 
 ## 9. Method summary
@@ -223,9 +248,9 @@ snapshot_download("Dgichuru/afroxlmr-base-swahili-sentiment", local_dir="models/
 
 ## 11. Limitations
 
-- The Swahili subset is small (about 3,000 tweets) and the test set has only 80 negative tweets, so scores are noisy. Run-to-run differences of a few points are normal: a second fine-tuning run with 63 extra synthetic rows scored 0.591 accuracy against 0.544 for the first, which says more about variance than about the extra data.
+- The Swahili subset is small (about 3,000 tweets) and the test set has only 80 negative tweets, so scores are noisy. Run-to-run differences of a few points are normal: fine-tuning runs that added synthetic rows scored 0.591 (63 extra rows) and 0.599 (350 extra rows, Run C) accuracy against 0.544 for the first, which says more about variance than about the extra data.
 - The data reflects specific periods and topics on Twitter.
-- The Kenyan/Sheng set is not yet collected, so transfer to Sheng and code-switched text is untested on real data.
+- The Kenyan/Sheng runs used only synthetic rows, so transfer to Sheng and code-switched text is untested on real data. The synthetic rows are easy, clearly worded and partly near-duplicate, so Run C scores close to 1.00 and mean nothing about real performance.
 - Sentiment labels for sarcasm and mixed-language text are subjective.
 - Use predictions to support human review, not replace it.
 
@@ -239,6 +264,7 @@ snapshot_download("Dgichuru/afroxlmr-base-swahili-sentiment", local_dir="models/
 | `401` or "repository not found" loading the model | The Hugging Face repo is private or missing: make it public, or run `hf auth login`. |
 | `403` creating the model repo from Kaggle | The token needs **Write** access, and the repo namespace must be your Hugging Face username. |
 | Kenyan/Sheng cell says the file was not found | Attach the `kenyan-sheng-sentiment` dataset with *Add Input* and re-run the cell. |
+| No synthetic-data warning printed, outputs have no `_synthetic_test` suffix | The `source` column is missing or no longer contains `synthetic`. Restore the marker on synthetic rows and re-run Section 5. |
 
 ## 13. References
 
